@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git Dal İncelemesi"
+  short_description: "Dalları karşılaştır ve yerel çalışmayı koru"
+  default_prompt: "$git-branch-review ile yerel dalı hedef dalla karşılaştır, olası çakışmaları açıkla ve değişiklik yapmadan raporla."

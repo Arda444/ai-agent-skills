@@ -1,0 +1,4 @@
+interface:
+  display_name: "Uygulama Çevirilerini Denetle"
+  short_description: "Eksik çevirileri ve değişken farklarını bul"
+  default_prompt: "$i18n-gap-audit ile dil dosyalarını ve ekran metinlerini incele, eksikleri modül ve dil bazında listele."

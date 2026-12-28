@@ -1,0 +1,4 @@
+interface:
+  display_name: "Expo Mağaza Sürümü"
+  short_description: "Expo sürümünü, derlemeyi ve mağaza gönderimini denetle"
+  default_prompt: "$expo-store-release ile iOS ve Android sürüm ayarlarını derleme veya gönderim başlatmadan kontrol et."

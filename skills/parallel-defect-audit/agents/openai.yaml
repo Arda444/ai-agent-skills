@@ -1,0 +1,4 @@
+interface:
+  display_name: "Paralel Hata İncelemesi"
+  short_description: "Kod hatalarını kanıta ve etkiye göre sırala"
+  default_prompt: "$parallel-defect-audit ile projeyi salt okunur incele, tekrarlanan bulguları birleştir ve doğrulananları numaralandır."

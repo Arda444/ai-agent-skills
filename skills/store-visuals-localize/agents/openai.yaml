@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mağaza Görsellerini Yerelleştir"
+  short_description: "Görselleri farklı dillere uyarla ve boyutları denetle"
+  default_prompt: "$store-visuals-localize ile kaynak görselleri hedef dillere ayrı bir klasörde uyarla, boyutları ve kalan kaynak metni kontrol et."
