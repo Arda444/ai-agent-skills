@@ -8,6 +8,18 @@
 
 **Kodlama ajanları için beş bağımsız beceri.** Bir dalı gözden geçirmekten mobil sürümü hazırlamaya kadar her iş için yalnızca ihtiyacın olan klasörü al. Her klasörde Türkçe yönergeler, örnekler ve o işe ait yardımcı dosyalar var.
 
+[Beceriler](#beceriler) · [Kurulum](#kurulum) · [Çeviri örneği](#çeviri-örneği) · [Örnek istekler](#örnek-istekler) · [Gereksinimler](#gereksinimler)
+
+## İlk kullanım
+
+Bir alışveriş uygulamasının ödeme ekranını değiştirdiğini düşün. Yeni bir metin ekledin ve değişikliğin diğer dillerde de çalıştığını kontrol etmek istiyorsun.
+
+1. **Dosyaları bul.** [Dal karşılaştırması](skills/git-branch-review/SKILL.md) ile hangi ekranların ve dil dosyalarının değiştiğine bak.
+2. **Eksikleri ayır.** [Çeviri denetimi](skills/i18n-gap-audit/SKILL.md) ile yeni metnin her dilde karşılığı olup olmadığını ve değişken adlarını kontrol et.
+3. **Davranışı doğrula.** [Paralel inceleme](skills/parallel-defect-audit/SKILL.md) ile sepeti ve ödemeyi ayrı ayrı incelet. Her bulgu için tekrar adımlarını, beklenen sonucu ve gerçekleşen sonucu iste.
+
+Yalnızca metinleri denetleyeceksen ikinci adım yeterli. Her beceriyi ayrı kurup kullanabilirsin.
+
 ## Beceriler
 
 | Amaç | Skill | Ne sağlar? |
@@ -34,13 +46,33 @@ git clone --depth 1 --branch kaynak https://github.com/Arda444/ai-agent-skills.g
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `.claude/skills/i18n-gap-audit/SKILL.md` |
 | [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/` | `.cursor/skills/i18n-gap-audit/SKILL.md` |
 
-Hedef projede yeni bir ajan oturumu aç ve beceriyi adıyla seç. Yardımcı betikleri doğrudan da çalıştırabilirsin. Örneğin Codex kurulumunda `locales/` altında `tr.json` ve `en.json` varsa proje kökünde şu komutu çalıştır.
+Hedef projede yeni bir ajan oturumu aç ve beceriyi adıyla seç. Yardımcı betikleri doğrudan da çalıştırabilirsin.
+
+## Çeviri örneği
+
+Türkçe dosyasında hem sepet başlığı hem toplam tutar var. İngilizce dosyasında yalnızca başlık bulunuyor.
+
+<img src="assets/key-parity.svg" width="100%" alt="cart.title iki dilde de var. cart.total İngilizce dosyasında eksik.">
+
+Codex kurulumunda `locales/` altında `tr.json` ve `en.json` varsa proje kökünde şu komutu çalıştır.
 
 ```sh
 node .agents/skills/i18n-gap-audit/scripts/key_parity.mjs --dir locales --base tr --list
 ```
 
-`cart.total` yalnızca `tr.json` içinde varsa rapor bu anahtarın İngilizcede eksik olduğunu gösterir. İki dosya da değişmeden kalır.
+Bu örnekte [denetleyici](skills/i18n-gap-audit/scripts/key_parity.mjs) şu satırı verir.
+
+```text
+[en] eksik: cart.total
+```
+
+İki dosya da değişmeden kalır. İngilizce karşılığı ekledikten sonra aynı komutu tekrarla. Anahtar listeden çıkarsa iki dilde de mevcut demektir. Çevirinin anlamını ayrıca gözden geçir.
+
+| Seçenek | Ne zaman kullanılır? |
+| --- | --- |
+| `--list` | İlk 20 kaydın ötesindeki eksik ve fazla anahtarları da görmek için |
+| `--json` | Sonucu başka bir araçta işlemek için |
+| `--strict` | Eksik, fazla veya boş değer bulunduğunda denetimi çıkış kodu 2 ile sonlandırmak için |
 
 ## Örnek istekler
 

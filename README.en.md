@@ -8,6 +8,18 @@
 
 **Five independent skills for coding agents.** Start with a real task, from reviewing a Git branch to checking an app release. Each skill includes its instructions, examples and any scripts it needs. The instructions are in Turkish and you can ask for results in English.
 
+[Skills](#skills) · [Setup](#setup) · [Translation example](#translation-example) · [Prompts](#prompts) · [Requirements](#requirements)
+
+## Getting started
+
+Imagine you have just changed a checkout screen and added a new message. You want to check that it works in every language.
+
+1. **Find the changes.** Use [branch review](skills/git-branch-review/SKILL.md) to identify the affected screens and translation files.
+2. **Find gaps.** Use [translation checks](skills/i18n-gap-audit/SKILL.md) to compare keys and variable names across languages.
+3. **Verify behavior.** Ask for a [parallel review](skills/parallel-defect-audit/SKILL.md) of the cart and checkout. Request reproduction steps, the expected result and the actual result for each issue.
+
+For a translation check alone, use just the second skill. Each skill works independently.
+
 ## Skills
 
 | Task | Skill | What you get |
@@ -34,13 +46,33 @@ Copy one complete folder from [skills/](skills/) into the target project. Use th
 | [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/` | `.claude/skills/i18n-gap-audit/SKILL.md` |
 | [Cursor](https://cursor.com/docs/skills) | `.cursor/skills/` | `.cursor/skills/i18n-gap-audit/SKILL.md` |
 
-Open your project in a new agent session and select the skill by name. To try a helper directly, use the Codex layout above with `tr.json` and `en.json` in `locales/`. Run this from the project root.
+Open your project in a new agent session and select the skill by name. You can also run the helper scripts directly.
+
+## Translation example
+
+The Turkish file contains both the cart title and the total. The English file contains only the title.
+
+<img src="assets/key-parity.svg" width="100%" alt="Both languages have cart.title. Only the Turkish file has cart.total.">
+
+With the Codex layout above and `tr.json` and `en.json` in `locales/`, run this from the project root.
 
 ```sh
 node .agents/skills/i18n-gap-audit/scripts/key_parity.mjs --dir locales --base tr --list
 ```
 
-If `cart.total` is only in `tr.json`, the report lists it as missing in English. The check leaves both files unchanged.
+The [checker](skills/i18n-gap-audit/scripts/key_parity.mjs) prints this line in Turkish. Here, “eksik” means “missing”.
+
+```text
+[en] eksik: cart.total
+```
+
+The check leaves both files unchanged. Add the English translation and run the check again. If the key disappears from the list, both files contain it. Review the meaning of the translation separately.
+
+| Option | When to use it |
+| --- | --- |
+| `--list` | Include all missing and extra keys beyond the first 20 |
+| `--json` | Pass the report to another tool |
+| `--strict` | Exit with code 2 for missing or extra keys or empty values |
 
 ## Prompts
 
